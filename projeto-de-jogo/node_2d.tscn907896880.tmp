@@ -1,0 +1,147 @@
+[gd_scene load_steps=23 format=3 uid="uid://depxu6j1bci2b"]
+
+[ext_resource type="Script" uid="uid://tw7jew788ktj" path="res://node_2d.gd" id="1_q6r6c"]
+[ext_resource type="Texture2D" uid="uid://dikfsjv85u4dl" path="res://1.png" id="2_kdubu"]
+[ext_resource type="Texture2D" uid="uid://cessyw67jpkl6" path="res://3.png" id="3_d21ai"]
+[ext_resource type="Texture2D" uid="uid://c70to2m7157gy" path="res://2.png" id="4_rj586"]
+[ext_resource type="Texture2D" uid="uid://54jw4qsmb6cl" path="res://4.png" id="5_4d7sh"]
+[ext_resource type="Script" uid="uid://cr4nj5p055as4" path="res://moeda.gd" id="6_kdubu"]
+[ext_resource type="Texture2D" uid="uid://by2r6616jfsv2" path="res://Animação Moedas/1.png" id="7_k73cj"]
+[ext_resource type="Texture2D" uid="uid://b42noowu8xfvq" path="res://Animação Moedas/2.png" id="8_rjqkl"]
+[ext_resource type="Texture2D" uid="uid://cotq1p4ugsjwg" path="res://Animação Moedas/3.png" id="9_fs4d3"]
+[ext_resource type="Texture2D" uid="uid://dls4al20usv0f" path="res://Animação Moedas/4.png" id="10_7vxoj"]
+[ext_resource type="Texture2D" uid="uid://17ebke0i1njn" path="res://Animação Moedas/5.png" id="11_ei405"]
+[ext_resource type="Texture2D" uid="uid://7wqadclo6hn" path="res://Animação Moedas/6.png" id="12_e8dv2"]
+[ext_resource type="Texture2D" uid="uid://bxn0t7kpivpfh" path="res://Animação Moedas/7.png" id="13_2nhjh"]
+[ext_resource type="Texture2D" uid="uid://b2gvfiuj7utua" path="res://Animação Moedas/8.png" id="14_bjha6"]
+[ext_resource type="Texture2D" uid="uid://b2ucu6j6ey28y" path="res://Animação Moedas/9.png" id="15_gt76g"]
+[ext_resource type="Texture2D" uid="uid://btlvsul3oa7tl" path="res://Animação Moedas/10.png" id="16_1fr6y"]
+[ext_resource type="Texture2D" uid="uid://dgjw7qw8qmbk1" path="res://Animação Moedas/11.png" id="17_2hxjc"]
+[ext_resource type="Texture2D" uid="uid://dw2cq3sfjcmat" path="res://Animação Moedas/12.png" id="18_ebxd8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir8iy"]
+size = Vector2(49, 103)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqns4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kdubu")
+}, {
+"duration": 0.5,
+"texture": ExtResource("3_d21ai")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_rj586")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_d21ai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4d7sh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_d21ai")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 8.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_2u7jv"]
+points = PackedVector2Array(17, 30, -17, 31, 0, -2)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_24dk6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_k73cj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rjqkl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fs4d3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7vxoj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ei405")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_e8dv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_2nhjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_bjha6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_gt76g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_1fr6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2hxjc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ebxd8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 13.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_q6r6c")
+speed = 100
+
+[node name="Area2D" type="Area2D" parent="." groups=["Player"]]
+position = Vector2(278, 332)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(9.5, -8.5)
+shape = SubResource("RectangleShape2D_ir8iy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+position = Vector2(8.5, -0.5)
+scale = Vector2(0.278333, 0.25)
+sprite_frames = SubResource("SpriteFrames_hqns4")
+animation = &"Idle"
+frame_progress = 0.671998
+
+[node name="Label" type="Label" parent="."]
+offset_left = 376.0
+offset_top = 13.0
+offset_right = 435.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 20
+text = "Coins: 0"
+
+[node name="Moeda" type="Area2D" parent="."]
+script = ExtResource("6_kdubu")
+metadata/_edit_group_ = true
+
+[node name="CBmoedas" type="CollisionShape2D" parent="Moeda"]
+shape = SubResource("ConvexPolygonShape2D_2u7jv")
+
+[node name="SpriteMoedas" type="AnimatedSprite2D" parent="Moeda"]
+position = Vector2(9.09495e-13, 1.19209e-07)
+scale = Vector2(0.1025, 0.105)
+sprite_frames = SubResource("SpriteFrames_24dk6")
+autoplay = "default"
+frame_progress = 0.618719
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="Picked" from="Moeda" to="." method="_on_moeda_picked"]
+[connection signal="area_entered" from="Moeda" to="." method="_on_moeda_area_entered"]
+[connection signal="area_entered" from="Moeda" to="Moeda" method="_on_area_entered"]
