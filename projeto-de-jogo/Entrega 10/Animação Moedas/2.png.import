@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw2cq3sfjcmat"
-path="res://.godot/imported/12.png-414ee65ba1ee9eab476c5abfd7c077c1.ctex"
+uid="uid://b42noowu8xfvq"
+path="res://.godot/imported/2.png-d909be44a4bfc9121ebb61d24b0a7f74.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Animação Moedas/12.png"
-dest_files=["res://.godot/imported/12.png-414ee65ba1ee9eab476c5abfd7c077c1.ctex"]
+source_file="res://Entrega 10/Animação Moedas/2.png"
+dest_files=["res://.godot/imported/2.png-d909be44a4bfc9121ebb61d24b0a7f74.ctex"]
 
 [params]
 

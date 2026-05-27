@@ -1,11 +1,11 @@
 [gd_scene load_steps=9 format=3 uid="uid://depxu6j1bci2b"]
 
 [ext_resource type="Script" uid="uid://tw7jew788ktj" path="res://node_2d.gd" id="1_q6r6c"]
-[ext_resource type="Texture2D" uid="uid://ctxcoslwaryxm" path="res://grama.png" id="2_d21ai"]
-[ext_resource type="Texture2D" uid="uid://dikfsjv85u4dl" path="res://1.png" id="2_kdubu"]
-[ext_resource type="Texture2D" uid="uid://cessyw67jpkl6" path="res://3.png" id="3_d21ai"]
-[ext_resource type="Texture2D" uid="uid://c70to2m7157gy" path="res://2.png" id="4_rj586"]
-[ext_resource type="Texture2D" uid="uid://54jw4qsmb6cl" path="res://4.png" id="5_4d7sh"]
+[ext_resource type="Texture2D" uid="uid://ctxcoslwaryxm" path="res://Entrega 10/grama.png" id="2_d21ai"]
+[ext_resource type="Texture2D" uid="uid://dikfsjv85u4dl" path="res://Entrega 9/1.png" id="2_kdubu"]
+[ext_resource type="Texture2D" uid="uid://cessyw67jpkl6" path="res://Entrega 9/3.png" id="3_d21ai"]
+[ext_resource type="Texture2D" uid="uid://c70to2m7157gy" path="res://Entrega 9/2.png" id="4_rj586"]
+[ext_resource type="Texture2D" uid="uid://54jw4qsmb6cl" path="res://Entrega 9/4.png" id="5_4d7sh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ir8iy"]
 size = Vector2(49, 103)
@@ -77,8 +77,9 @@ theme_override_font_sizes/font_size = 20
 text = "Coins: 0   Level: 0"
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 10.0
 autostart = true
+
+[node name="Coins" type="Node2D" parent="."]
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

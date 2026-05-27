@@ -23,8 +23,7 @@ func _physics_process(delta: float) -> void:
 
 func spawncoins():
 	var c = moeda_scene.instantiate()
-	NumOfCoins = NumOfCoins+1
-	add_child(c)
+	$Coins.add_child(c)
 
 func picked():
 	coins = coins+1
@@ -38,9 +37,11 @@ func picked():
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("moedas"):
 		picked()
+		NumOfCoins = NumOfCoins+1
 		print(NumOfCoins)
 
 
 func _on_timer_timeout() -> void:
-	if (NumOfCoins<=1+level):
+	print($Coins.get_child_count())
+	if ($Coins.get_child_count()<=level):
 		spawncoins()
