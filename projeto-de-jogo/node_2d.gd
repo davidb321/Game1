@@ -1,6 +1,6 @@
 extends Node2D
 @export var speed = 0
-@export var moeda_scene = load("res://moeda.tscn")
+@export var moeda_scene = load("res://Entrega 10/moeda.tscn")
 var NumOfCoins = 0
 var vector = Vector2.ZERO
 var coins = 0
