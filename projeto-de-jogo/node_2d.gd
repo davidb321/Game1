@@ -1,8 +1,10 @@
 extends Node2D
 @export var speed = 0
 @export var moeda_scene = load("res://moeda.tscn")
+var NumOfCoins = 0
 var vector = Vector2.ZERO
 var coins = 0
+var level = 0
 
 
 func _physics_process(delta: float) -> void:
@@ -12,9 +14,6 @@ func _physics_process(delta: float) -> void:
 	$Area2D.position = $Area2D.position + (vector*speed*delta)
 	if vector!=Vector2.ZERO :
 		$Area2D/AnimatedSprite2D.play("Walk", 1, false)
-		#To tentando ajeitar o Spawncoins() ainda por isso ta no IF de andar
-		spawncoins()
-		print(get_tree().get_nodes_in_group("moedas"))
 	else:
 		$Area2D/AnimatedSprite2D.play("Idle", 1, false)
 	if vector.x>=0:
@@ -24,13 +23,24 @@ func _physics_process(delta: float) -> void:
 
 func spawncoins():
 	var c = moeda_scene.instantiate()
+	NumOfCoins = NumOfCoins+1
 	add_child(c)
 
 func picked():
 	coins = coins+1
-	$Label.text = "Coins: "+str(coins)
+	if (coins>10):
+		coins = 0
+		level = level+1
+	NumOfCoins = NumOfCoins-1
+	$Label.text = "Coins: "+str(coins)+"   Level: "+str(level)
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("moedas"):
 		picked()
+		print(NumOfCoins)
+
+
+func _on_timer_timeout() -> void:
+	if (NumOfCoins<=1+level):
+		spawncoins()
