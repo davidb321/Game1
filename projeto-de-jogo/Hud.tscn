@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqboi2wldse8d"]
+
+[ext_resource type="Script" uid="uid://coibincyjt5dp" path="res://hud.gd" id="1_d4yu0"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_d4yu0")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.0166667
+anchor_top = 0.00694444
+anchor_right = 0.985417
+anchor_bottom = 0.133333
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CoinMarker" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Coins: 0"
+
+[node name="LevelMarker" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Level: 0"
+
+[node name="MessageLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -41.5
+offset_bottom = 41.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "Coins"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Button" type="Button" parent="."]
+anchors_preset = -1
+anchor_left = 0.364583
+anchor_top = 0.788889
+anchor_right = 0.64375
+anchor_bottom = 0.847222
+grow_horizontal = 2
+grow_vertical = 0
+text = "Start"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
