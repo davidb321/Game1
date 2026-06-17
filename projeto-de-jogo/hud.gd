@@ -1,21 +1,17 @@
 extends CanvasLayer
 
-@export var level = 0
-@export var coins = 0
+@export var level = "Level: 0"
+@export var coins = "Coins: 0"
 @export var message = ""
 
 
 signal start_game
 
-func show_message(message):
+func _process(delta: float) -> void:
 	$MessageLabel.text = message
-	$MessageLabel.show()
-	$Timer.start()
-
-func _on_timer_timeout() -> void:
-	$MessageLabel.hide()
-
-
+	$MarginContainer/CoinMarker.text = str(coins)
+	$MarginContainer/LevelMarker.text = str(level)
 
 func _on_button_pressed() -> void:
-	start_game
+	start_game.emit()
+	$Button.visible = false
